@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>TallyPrimeAiAssistant.App</RootNamespace>
+    <AssemblyName>TallyPrimeAiAssistant.App</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TallyPrimeAiAssistant.Core\TallyPrimeAiAssistant.Core.csproj" />
+  </ItemGroup>
+</Project>

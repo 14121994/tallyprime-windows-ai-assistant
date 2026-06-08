@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34728.123
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556F}") = "TallyPrimeAiAssistant.Core", "src\TallyPrimeAiAssistant.Core\TallyPrimeAiAssistant.Core.csproj", "{4CE1F11F-8B18-4C86-95B8-3E30D9C12F11}"
+EndProject
+Project("{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548B}") = "TallyPrimeAiAssistant.App", "src\TallyPrimeAiAssistant.App\TallyPrimeAiAssistant.App.csproj", "{E078C354-EF2E-44D1-A439-9A358DC7B201}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556F}") = "TallyPrimeAiAssistant.Core.Tests", "tests\TallyPrimeAiAssistant.Core.Tests\TallyPrimeAiAssistant.Core.Tests.csproj", "{B051B311-A9FE-4F95-951C-55D62F4555F0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4CE1F11F-8B18-4C86-95B8-3E30D9C12F11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4CE1F11F-8B18-4C86-95B8-3E30D9C12F11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4CE1F11F-8B18-4C86-95B8-3E30D9C12F11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4CE1F11F-8B18-4C86-95B8-3E30D9C12F11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E078C354-EF2E-44D1-A439-9A358DC7B201}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E078C354-EF2E-44D1-A439-9A358DC7B201}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E078C354-EF2E-44D1-A439-9A358DC7B201}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E078C354-EF2E-44D1-A439-9A358DC7B201}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B051B311-A9FE-4F95-951C-55D62F4555F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B051B311-A9FE-4F95-951C-55D62F4555F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B051B311-A9FE-4F95-951C-55D62F4555F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B051B311-A9FE-4F95-951C-55D62F4555F0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

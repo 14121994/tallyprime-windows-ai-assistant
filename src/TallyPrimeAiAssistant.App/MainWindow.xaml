@@ -1,0 +1,600 @@
+<Window x:Class="TallyPrimeAiAssistant.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:TallyPrimeAiAssistant.App.ViewModels"
+        Title="TallyPrime AI Assistant"
+        Height="820"
+        Width="1220"
+        MinHeight="680"
+        MinWidth="1060"
+        Background="#F5F6F2">
+    <Window.Resources>
+        <Style x:Key="PanelBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#D8DDD2" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="Foreground" Value="#1F2722" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="BorderBrush" Value="#BFC9BB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+            <Setter Property="Background" Value="#216869" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#216869" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#216869" />
+            <Setter Property="BorderBrush" Value="#8FB5AA" />
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#9E3D32" />
+            <Setter Property="BorderBrush" Value="#9E3D32" />
+        </Style>
+
+        <Style x:Key="ChatBubbleStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#D8DDD2" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsUser}" Value="True">
+                    <Setter Property="Background" Value="#E4F0ED" />
+                    <Setter Property="BorderBrush" Value="#A5C8BF" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                <Ellipse Width="10" Height="10" Margin="0,0,8,0">
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse">
+                            <Setter Property="Fill" Value="#9E3D32" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                    <Setter Property="Fill" Value="#2E7D50" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <TextBlock Text="{Binding StatusText}" FontSize="13" VerticalAlignment="Center" Foreground="#526057" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="TallyPrime AI Assistant" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="Local accounting copilot for TallyPrime XML/HTTP workflows" FontSize="13" Foreground="#526057" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="280" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource PanelBorderStyle}" Margin="0,0,14,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Connection" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,12" />
+
+                        <TextBlock Text="Host" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Tally.Host, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                        <TextBlock Text="Port" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Tally.Port, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                        <TextBlock Text="Company" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.DefaultCompany, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                        <CheckBox Content="Require approval for writes"
+                                  IsChecked="{Binding Settings.RequireApprovalForWrites}"
+                                  Margin="0,0,0,10"
+                                  FontFamily="Segoe UI" />
+
+                        <Button Content="Check Connection" Command="{Binding CheckConnectionCommand}" />
+                        <Button Content="Save Settings" Command="{Binding SaveSettingsCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+
+                        <Separator Margin="0,18,0,18" />
+
+                        <TextBlock Text="Quick Actions" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,10" />
+                        <ItemsControl ItemsSource="{Binding QuickPrompts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding}"
+                                            Command="{Binding DataContext.QuickCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource SecondaryButtonStyle}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Separator Margin="0,18,0,18" />
+
+                        <TextBlock Text="Planner" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,12" />
+                        <CheckBox Content="Use cloud planner"
+                                  IsChecked="{Binding Settings.Ai.UseCloudPlanner}"
+                                  Margin="0,0,0,10"
+                                  FontFamily="Segoe UI" />
+                        <TextBlock Text="Model" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ai.Model, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+                        <TextBlock Text="API Key" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ai.ApiKey, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+
+                        <Separator Margin="0,18,0,18" />
+
+                        <TextBlock Text="OCR Tools" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,12" />
+                        <TextBlock Text="Tesseract Path" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ocr.TesseractPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+                        <TextBlock Text="Poppler pdftoppm Path" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ocr.PopplerPdftoppmPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+                        <TextBlock Text="OCR Language" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ocr.Language, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                        <Separator Margin="0,18,0,18" />
+
+                        <TextBlock Text="Default Ledgers" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,12" />
+                        <TextBlock Text="Bank Ledger" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ledgers.DefaultBankLedger, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+                        <TextBlock Text="Sales Ledger" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ledgers.DefaultSalesLedger, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+                        <TextBlock Text="Purchase Ledger" FontSize="12" Foreground="#526057" />
+                        <TextBox Text="{Binding Settings.Ledgers.DefaultPurchaseLedger, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TabControl Grid.Row="0" Background="Transparent" BorderThickness="0">
+                    <TabItem Header="Assistant">
+                        <Border Style="{StaticResource PanelBorderStyle}" Margin="0,8,0,0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding Messages}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type vm:ChatMessageViewModel}">
+                                            <Border Style="{StaticResource ChatBubbleStyle}">
+                                                <StackPanel>
+                                                    <DockPanel Margin="0,0,0,5">
+                                                        <TextBlock Text="{Binding Sender}" FontWeight="SemiBold" DockPanel.Dock="Left" />
+                                                        <TextBlock Text="{Binding Timestamp, StringFormat={}{0:t}}" Foreground="#6B746D" DockPanel.Dock="Right" />
+                                                    </DockPanel>
+                                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="19" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                    </TabItem>
+
+                    <TabItem Header="Invoice OCR">
+                        <Border Style="{StaticResource PanelBorderStyle}" Margin="0,8,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                        <Button Content="Purchase Draft" Command="{Binding ConvertInvoiceToPurchaseCommand}" Width="112" />
+                                        <Button Content="Sales Draft" Command="{Binding ConvertInvoiceToSalesCommand}" Width="96" Margin="8,4,0,0" />
+                                        <Button Content="Register" Command="{Binding RegisterInvoiceCommand}" Width="86" Margin="8,4,0,0" Style="{StaticResource SecondaryButtonStyle}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="OCR Invoice Entry" FontWeight="SemiBold" FontSize="16" />
+                                        <TextBlock Text="Extract, review GST, map ledgers/items, then create a voucher draft." Foreground="#526057" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <Button Grid.Row="1" Content="Upload PDF or Image" Command="{Binding UploadInvoiceCommand}" Width="170" HorizontalAlignment="Left" Margin="0,0,0,10" />
+
+                                <Grid Grid.Row="2" Visibility="{Binding HasInvoice, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="150" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*" />
+                                        <ColumnDefinition Width="1*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                                            <TextBlock Text="Party" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.PartyName, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,8,8">
+                                            <TextBlock Text="GSTIN" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.PartyGstin, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="8,0,0,8">
+                                            <TextBlock Text="Invoice No" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.InvoiceNumber, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,8">
+                                            <TextBlock Text="Taxable" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.TaxableAmount, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,8,8">
+                                            <TextBlock Text="GST Total" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.TaxAmount, Mode=OneWay}" Margin="0,4,0,0" IsReadOnly="True" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2" Margin="8,0,0,8">
+                                            <TextBlock Text="Invoice Total" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.TotalAmount, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,8">
+                                            <TextBlock Text="CGST" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.CgstAmount, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,0,8,8">
+                                            <TextBlock Text="SGST" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.SgstAmount, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="2" Margin="8,0,0,8">
+                                            <TextBlock Text="IGST" FontSize="12" Foreground="#526057" />
+                                            <TextBox Text="{Binding CurrentInvoice.IgstAmount, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Row="3" Grid.ColumnSpan="3"
+                                                   Text="{Binding CurrentInvoice.DuplicateMessage}"
+                                                   Foreground="#9E3D32"
+                                                   TextWrapping="Wrap" />
+                                    </Grid>
+
+                                    <DataGrid Grid.Row="1"
+                                              Grid.Column="0"
+                                              ItemsSource="{Binding CurrentInvoice.Items}"
+                                              AutoGenerateColumns="False"
+                                              CanUserAddRows="True"
+                                              CanUserDeleteRows="True"
+                                              Margin="0,0,8,10">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Item" Binding="{Binding Description}" Width="*" />
+                                            <DataGridTextColumn Header="HSN" Binding="{Binding HsnOrSac}" Width="80" />
+                                            <DataGridTextColumn Header="Taxable" Binding="{Binding TaxableAmount}" Width="90" />
+                                            <DataGridTextColumn Header="Ledger" Binding="{Binding MappedLedger}" Width="130" />
+                                            <DataGridTextColumn Header="Stock Item" Binding="{Binding MappedStockItem}" Width="130" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+
+                                    <Grid Grid.Row="1" Grid.Column="1" Margin="8,0,0,10">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="70" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <DataGrid Grid.Row="0"
+                                                  ItemsSource="{Binding CurrentInvoice.Fields}"
+                                                  AutoGenerateColumns="False"
+                                                  CanUserAddRows="False"
+                                                  IsReadOnly="True"
+                                                  Margin="0,0,0,8">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Field" Binding="{Binding Field}" Width="92" />
+                                                <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*" />
+                                                <DataGridTextColumn Header="Conf." Binding="{Binding Confidence, StringFormat={}{0:0.00}}" Width="58" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                        <DataGrid Grid.Row="1"
+                                                  ItemsSource="{Binding CurrentInvoice.GstChecks}"
+                                                  AutoGenerateColumns="False"
+                                                  CanUserAddRows="False"
+                                                  IsReadOnly="True">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="80" />
+                                                <DataGridTextColumn Header="GST Check" Binding="{Binding Message}" Width="*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+
+                                    <TextBox Grid.Row="2"
+                                             Grid.ColumnSpan="2"
+                                             Text="{Binding CurrentInvoice.RawText}"
+                                             IsReadOnly="True"
+                                             TextWrapping="Wrap"
+                                             VerticalScrollBarVisibility="Auto" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </TabItem>
+
+                    <TabItem Header="Bank">
+                        <Border Style="{StaticResource PanelBorderStyle}" Margin="0,8,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                    <Button Content="Create Voucher Draft" Command="{Binding CreateBankVoucherCommand}" DockPanel.Dock="Right" Width="150" />
+                                    <StackPanel>
+                                        <TextBlock Text="Bank Reconciliation" FontWeight="SemiBold" FontSize="16" />
+                                        <TextBlock Text="Import bank CSV, classify receipts/payments, and create reviewed voucher drafts." Foreground="#526057" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <Button Grid.Row="1" Content="Import Bank CSV" Command="{Binding ImportBankStatementCommand}" Width="150" HorizontalAlignment="Left" Margin="0,0,0,10" />
+
+                                <Grid Grid.Row="2" Visibility="{Binding HasBankResult, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="120" />
+                                    </Grid.RowDefinitions>
+                                    <DataGrid Grid.Row="0"
+                                              ItemsSource="{Binding BankResult.Entries}"
+                                              SelectedItem="{Binding SelectedBankEntry, Mode=TwoWay}"
+                                              AutoGenerateColumns="False"
+                                              CanUserAddRows="False">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="95" />
+                                            <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+                                            <DataGridTextColumn Header="Debit" Binding="{Binding Debit}" Width="85" />
+                                            <DataGridTextColumn Header="Credit" Binding="{Binding Credit}" Width="85" />
+                                            <DataGridTextColumn Header="Status" Binding="{Binding MatchStatus}" Width="90" />
+                                            <DataGridTextColumn Header="Ledger" Binding="{Binding SuggestedLedger}" Width="140" />
+                                            <DataGridTextColumn Header="Voucher" Binding="{Binding SuggestedVoucherType}" Width="90" />
+                                            <DataGridTextColumn Header="Matched Voucher" Binding="{Binding MatchedVoucher}" Width="160" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <DataGrid Grid.Row="1"
+                                              ItemsSource="{Binding BankResult.Issues}"
+                                              AutoGenerateColumns="False"
+                                              CanUserAddRows="False"
+                                              IsReadOnly="True"
+                                              Margin="0,10,0,0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="90" />
+                                            <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </TabItem>
+
+                    <TabItem Header="Inventory">
+                        <Border Style="{StaticResource PanelBorderStyle}" Margin="0,8,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="160" />
+                                </Grid.RowDefinitions>
+                                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                    <Button Content="Refresh" Command="{Binding RefreshInventoryCommand}" DockPanel.Dock="Right" Width="90" />
+                                    <StackPanel>
+                                        <TextBlock Text="Inventory Intelligence" FontWeight="SemiBold" FontSize="16" />
+                                        <TextBlock Text="Read stock items from TallyPrime and flag low stock, negative stock, and valuation anomalies." Foreground="#526057" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <DataGrid Grid.Row="1"
+                                          ItemsSource="{Binding InventoryResult.Insights}"
+                                          AutoGenerateColumns="False"
+                                          CanUserAddRows="False"
+                                          IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="90" />
+                                        <DataGridTextColumn Header="Item" Binding="{Binding ItemName}" Width="180" />
+                                        <DataGridTextColumn Header="Metric" Binding="{Binding Metric}" Width="180" />
+                                        <DataGridTextColumn Header="Recommendation" Binding="{Binding Recommendation}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <DataGrid Grid.Row="2"
+                                          ItemsSource="{Binding InventoryResult.Items}"
+                                          AutoGenerateColumns="False"
+                                          CanUserAddRows="False"
+                                          IsReadOnly="True"
+                                          Margin="0,10,0,0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Item" Binding="{Binding Name}" Width="*" />
+                                        <DataGridTextColumn Header="Group" Binding="{Binding Group}" Width="150" />
+                                        <DataGridTextColumn Header="Qty" Binding="{Binding ClosingQuantity}" Width="80" />
+                                        <DataGridTextColumn Header="Value" Binding="{Binding ClosingValue}" Width="100" />
+                                        <DataGridTextColumn Header="Reorder" Binding="{Binding ReorderLevel}" Width="90" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </Border>
+                    </TabItem>
+
+                    <TabItem Header="TDL">
+                        <Border Style="{StaticResource PanelBorderStyle}" Margin="0,8,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Custom TDL Extensions" FontWeight="SemiBold" FontSize="16" />
+                                <TextBlock Text="Export helper TDL collections for richer ledger, stock, and voucher data access." Foreground="#526057" TextWrapping="Wrap" Margin="0,4,0,10" />
+                                <Button Content="Export TDL Files" Command="{Binding ExportTdlCommand}" Width="130" HorizontalAlignment="Left" />
+                                <TextBox Text="{Binding TdlExportMessage}" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="180" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </TabItem>
+                </TabControl>
+
+                <Border Grid.Row="1"
+                        Style="{StaticResource PanelBorderStyle}"
+                        Margin="0,12,0,0"
+                        Visibility="{Binding HasPendingPlan, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Button Content="Approve" Command="{Binding ApproveCommand}" Width="96" />
+                                <Button Content="Reject" Command="{Binding RejectCommand}" Width="88" Margin="8,4,0,0" Style="{StaticResource DangerButtonStyle}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{Binding PendingPlan.Title}" FontWeight="SemiBold" FontSize="15" />
+                                <TextBlock Text="{Binding PendingPlan.Summary}" Foreground="#526057" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding PendingPlan.Fields}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column"
+                                  IsReadOnly="True"
+                                  MinHeight="90"
+                                  Margin="0,0,0,10">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Field" Binding="{Binding Name}" Width="160" />
+                                <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Grid Grid.Row="2"
+                              Margin="0,0,0,10"
+                              Visibility="{Binding HasPendingLedger, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <TextBlock Text="Ledger Name" FontSize="12" Foreground="#526057" />
+                                <TextBox Text="{Binding PendingPlan.Ledger.Name, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                <TextBlock Text="Parent Group" FontSize="12" Foreground="#526057" />
+                                <TextBox Text="{Binding PendingPlan.Ledger.Parent, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="2"
+                              Margin="0,0,0,10"
+                              Visibility="{Binding HasPendingVoucher, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                                <TextBlock Text="Voucher Type" FontSize="12" Foreground="#526057" />
+                                <TextBox Text="{Binding PendingPlan.Voucher.VoucherType, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,8">
+                                <TextBlock Text="Party Ledger" FontSize="12" Foreground="#526057" />
+                                <TextBox Text="{Binding PendingPlan.Voucher.PartyLedgerName, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
+                                <TextBlock Text="Narration" FontSize="12" Foreground="#526057" />
+                                <TextBox Text="{Binding PendingPlan.Voucher.Narration, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid Grid.Row="3"
+                                  ItemsSource="{Binding PendingPlan.Voucher.LedgerLines}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="True"
+                                  CanUserDeleteRows="True"
+                                  HeadersVisibility="Column"
+                                  IsReadOnly="False"
+                                  Visibility="{Binding HasPendingVoucher, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ledger" Binding="{Binding LedgerName}" Width="*" />
+                                <DataGridCheckBoxColumn Header="Debit" Binding="{Binding IsDebit}" Width="70" />
+                                <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat={}{0:0.00}}" Width="110" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="2" Style="{StaticResource PanelBorderStyle}" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="90" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding UserInput, UpdateSourceTrigger=PropertyChanged}"
+                                 MinHeight="46"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto" />
+                        <Button Grid.Column="1" Content="Send" Command="{Binding SendCommand}" Margin="10,0,0,0" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border Grid.Column="2" Style="{StaticResource PanelBorderStyle}" Margin="14,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Recent Audit" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,12" />
+                    <ItemsControl ItemsSource="{Binding AuditItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#D8DDD2" BorderThickness="0,0,0,1" Padding="0,0,0,10" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock Text="{Binding Time}" Foreground="#6B746D" FontSize="12" />
+                                            <TextBlock Text="{Binding Result}" DockPanel.Dock="Right" FontWeight="SemiBold" />
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1440" viewBox="0 0 1440 1440" role="img">
+  <title>TallyPrime AI Assistant UI preview</title>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #1F2722; }
+    .muted { fill: #526057; }
+    .title { font-size: 25px; font-weight: 700; }
+    .subtitle { font-size: 13px; }
+    .h2 { font-size: 17px; font-weight: 700; }
+    .h3 { font-size: 14px; font-weight: 700; }
+    .label { font-size: 12px; fill: #526057; }
+    .body { font-size: 13px; }
+    .small { font-size: 11px; fill: #526057; }
+    .buttonText { font-size: 13px; font-weight: 600; fill: white; }
+    .buttonTextSecondary { font-size: 13px; font-weight: 600; fill: #216869; }
+    .tableHead { font-size: 12px; fill: #526057; font-weight: 700; }
+    .mono { font-family: Consolas, Menlo, monospace; font-size: 12px; }
+  </style>
+  <rect width="1440" height="1440" fill="#F5F6F2" />
+  <text x="22" y="38" class="title" text-anchor="start">TallyPrime AI Assistant</text>
+<text x="22" y="60" class="subtitle muted" text-anchor="start">Local accounting copilot for TallyPrime XML/HTTP workflows</text>
+<circle cx="1292" cy="43" r="6" fill="#2E7D50"/>
+<text x="1306" y="48" class="subtitle muted" text-anchor="start">Connected</text>
+<rect x="18" y="80" width="280" height="800" rx="8" fill="#FFFFFF" stroke="#D8DDD2" />
+<text x="34" y="112" class="h2" text-anchor="start">Connection</text>
+<text x="34" y="132" class="label" text-anchor="start">Host</text>
+<rect x="34" y="140" width="230" height="34" rx="3" fill="#FFFFFF" stroke="#BFC9BB" />
+<text x="44" y="163" class="body" text-anchor="start">localhost</text>
+<text x="34" y="186" class="label" text-anchor="start">Port</text>
+<rect x="34" y="194" width="230" height="34" rx="3" fill="#FFFFFF" stroke="#BFC9BB" />
+<text x="44" y="217" class="body" text-anchor="start">9000</text>
+<text x="34" y="240" class="label" text-anchor="start">Company</text>
+<rect x="34" y="248" width="230" height="34" rx="3" fill="#FFFFFF" stroke="#BFC9BB" />
+<text x="44" y="271" class="body" text-anchor="start">Demo Company</text>
+<rect x="34" y="298" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#8FB5AA" />
+<path d="M37 305 L40 309 L46 300" stroke="#216869" stroke-width="2" fill="none"/>
+<text x="56" y="310" class="body" text-anchor="start">Require approval for writes</text>
+<rect x="34" y="329" width="230" height="30" rx="5" fill="#216869" stroke="#216869" />
+<text x="149" y="349" class="buttonText" text-anchor="middle">Check Connection</text>
+<rect x="34" y="365" width="230" height="30" rx="5" fill="#FFFFFF" stroke="#8FB5AA" />
+<text x="149" y="385" class="buttonTextSecondary" text-anchor="middle">Save Settings</text>
+<line x1="34" y1="421" x2="264" y2="421" stroke="#D8DDD2" />
+<text x="34" y="452" class="h2" text-anchor="start">Quick Actions</text>
+<rect x="34" y="468" width="230" height="30" rx="5" fill="#FFFFFF" stroke="#8FB5AA" />
+<text x="149" y="488" class="buttonTextSecondary" text-anchor="middle">List companies</text>
+<rect x="34" y="504" width="230" height="30" rx="5" fill="#FFFFFF" stroke="#8FB5AA" />
+<text x="149" y="524" class="buttonTextSecondary" text-anchor="middle">List ledgers</text>
+<rect x="34" y="540" width="230" height="30" rx="5" fill="#FFFFFF" stroke="#8FB5AA" />
+<text x="149" y="560" class="buttonTextSecondary" text-anchor="middle">Show trial balance</text>
+<rect x="34" y="576" width="230" height="30" rx="5" fill="#FFFFFF" stroke="#8FB5AA" />
+<text x="149" y="596" class="buttonTextSecondary" text-anchor="middle">Show outstanding</text>
+<rect x="34" y="612" width="230" height="30" rx="5" fill="#FFFFFF" stroke="#8FB5AA" />
+<text x="149" y="632" class="buttonTextSecondary" text-anchor="middle">Show inventory</text>
+<line x1="34" y1="674" x2="264" y2="674" stroke="#D8DDD2" />
+<text x="34" y="705" class="h2" text-anchor="start">OCR Tools</text>
+<text x="34" y="725" class="label" text-anchor="start">Tesseract Path</text>
+<rect x="34" y="733" width="230" height="34" rx="3" fill="#FFFFFF" stroke="#BFC9BB" />
+<text x="44" y="756" class="body" text-anchor="start">tesseract</text>
+<text x="34" y="779" class="label" text-anchor="start">Poppler Path</text>
+<rect x="34" y="787" width="230" height="34" rx="3" fill="#FFFFFF" stroke="#BFC9BB" />
+<text x="44" y="810" class="body" text-anchor="start">pdftoppm</text>
+<text x="34" y="833" class="label" text-anchor="start">OCR Language</text>
+<rect x="34" y="841" width="230" height="34" rx="3" fill="#FFFFFF" stroke="#BFC9BB" />
+<text x="44" y="864" class="body" text-anchor="start">eng</text>
+<rect x="1160" y="80" width="260" height="800" rx="8" fill="#FFFFFF" stroke="#D8DDD2" />
+<text x="1176" y="112" class="h2" text-anchor="start">Recent Audit</text>
+<line x1="1176" y1="196" x2="1404" y2="196" stroke="#D8DDD2" />
+<text x="1176" y="144" class="small" text-anchor="start">08 May 09:43</text>
+<text x="1386" y="144" class="small" text-anchor="end">Success</text>
+<text x="1176" y="168" class="body" text-anchor="start">Create Purchase voucher</text>
+<line x1="1176" y1="278" x2="1404" y2="278" stroke="#D8DDD2" />
+<text x="1176" y="226" class="small" text-anchor="start">08 May 09:38</text>
+<text x="1386" y="226" class="small" text-anchor="end">Success</text>
+<text x="1176" y="250" class="body" text-anchor="start">OCR invoice extract</text>
+<line x1="1176" y1="360" x2="1404" y2="360" stroke="#D8DDD2" />
+<text x="1176" y="308" class="small" text-anchor="start">08 May 09:31</text>
+<text x="1386" y="308" class="small" text-anchor="end">Success</text>
+<text x="1176" y="332" class="body" text-anchor="start">Bank CSV import</text>
+<line x1="1176" y1="442" x2="1404" y2="442" stroke="#D8DDD2" />
+<text x="1176" y="390" class="small" text-anchor="start">08 May 09:18</text>
+<text x="1386" y="390" class="small" text-anchor="end">Success</text>
+<text x="1176" y="414" class="body" text-anchor="start">Inventory refresh</text>
+<line x1="1176" y1="524" x2="1404" y2="524" stroke="#D8DDD2" />
+<text x="1176" y="472" class="small" text-anchor="start">08 May 09:12</text>
+<text x="1386" y="472" class="small" text-anchor="end">Success</text>
+<text x="1176" y="496" class="body" text-anchor="start">Export TDL files</text>
+<rect x="318" y="80" width="96" height="36" rx="6" fill="#EEF1EA" stroke="#D8DDD2" />
+<text x="366" y="103" class="body" text-anchor="middle">Assistant</text>
+<rect x="420" y="80" width="116" height="36" rx="6" fill="#EEF1EA" stroke="#D8DDD2" />
+<text x="478" y="103" class="body" text-anchor="middle">Invoice OCR</text>
+<rect x="542" y="80" width="96" height="36" rx="6" fill="#EEF1EA" stroke="#D8DDD2" />
+<text x="590" y="103" class="body" text-anchor="middle">Bank</text>
+<rect x="644" y="80" width="96" height="36" rx="6" fill="#EEF1EA" stroke="#D8DDD2" />
+<text x="692" y="103" class="body" text-anchor="middle">Inventory</text>
+<rect x="746" y="80" width="96" height="36" rx="6" fill="#FFFFFF" stroke="#D8DDD2" />
+<text x="794" y="103" class="h3" text-anchor="middle">TDL</text>
+<rect x="318" y="126" width="822" height="754" rx="8" fill="#FFFFFF" stroke="#D8DDD2" />
+<text x="338" y="158" class="h2" text-anchor="start">Custom TDL Extensions</text>
+<text x="338" y="179" class="subtitle muted" text-anchor="start">Export helper TDL collections for richer ledger, stock, and voucher access.</text>
+<rect x="338" y="190" width="140" height="30" rx="5" fill="#216869" stroke="#216869" />
+<text x="408" y="210" class="buttonText" text-anchor="middle">Export TDL Files</text>
+<rect x="338" y="254" width="760" height="332" rx="6" fill="#FBFCFA" stroke="#D8DDD2" />
+<text x="358" y="288" class="h3" text-anchor="start">Exported TDL files:</text>
+<text x="358" y="324" class="mono" text-anchor="start">%APPDATA%\TallyPrimeAiAssistant\tdl\ai-assistant-ledger-export.tdl</text>
+<text x="358" y="352" class="mono" text-anchor="start">%APPDATA%\TallyPrimeAiAssistant\tdl\ai-assistant-stock-export.tdl</text>
+<text x="358" y="380" class="mono" text-anchor="start">%APPDATA%\TallyPrimeAiAssistant\tdl\ai-assistant-voucher-export.tdl</text>
+<rect x="358" y="424" width="700" height="116" rx="6" fill="#E7F0F5" stroke="#B8CDD9" />
+<text x="378" y="456" class="mono" text-anchor="start">[Collection: AIAssistantStockItems]</text>
+<text x="378" y="482" class="mono" text-anchor="start">Type  : Stock Item</text>
+<text x="378" y="508" class="mono" text-anchor="start">Fetch : Name, Parent, BaseUnits, ClosingBalance, ClosingValue, ReorderDetails</text>
+</svg>
